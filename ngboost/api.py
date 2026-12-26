@@ -4,7 +4,6 @@
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.preprocessing import LabelEncoder
-from sklearn.utils import check_array
 
 from ngboost.distns import (
     Bernoulli,
@@ -457,13 +456,6 @@ class NGBSurvival(NGBoost, BaseEstimator):
             E_val                 : DataFrame object or List or
                                     validation-set event idicators, in numeric format if any
         """
-
-        X = check_array(X, accept_sparse=True, ensure_all_finite="allow-nan")
-
-        if X_val is not None:
-            X_val = check_array(
-                X_val, accept_sparse=True, ensure_all_finite="allow-nan"
-            )
 
         return super().fit(
             X,
